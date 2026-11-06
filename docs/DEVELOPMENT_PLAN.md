@@ -9,7 +9,9 @@ The supplied SLOOP archive contains the FM1 hardware abstraction layer, audio/DS
 ## Design goals
 
 - A performance instrument, not a general-purpose groovebox.
-- A complex oscillator voice: primary oscillator plus modulation oscillator, wave shaping and modulation depth.
+- A complex oscillator voice: primary oscillator plus modulation oscillator, pre-folder timbre shaping, fold amount/symmetry, FM and cross-ring modulation.
+- A triggered/cycling slope generator, with modulation destinations across timbre, fold, FM, filter and LPG.
+- Explicit LPG/VCA/filter contour modes and a controllable drone blend; LPG remains the default.
 - LPG-inspired amplitude/filter response with a pluck-to-sustain character.
 - Modulation sources designed for evolving, restrained and generative patterns.
 - Five-step sequencer with per-step pitch, gate and probability.
@@ -19,7 +21,7 @@ The supplied SLOOP archive contains the FM1 hardware abstraction layer, audio/DS
 ## Development phases
 
 1. **Foundation (current):** preserve the upstream SLOOP tree and licensing; add an independent browser test bench for rapid interaction and sound-design experiments.
-2. **DSP prototype:** specify and implement oscillator, modulation and LPG DSP as isolated modules with host tests before wiring them into the FM1 audio callback.
+2. **DSP prototype:** implement the Hilda-informed West Coast voice specification in `docs/WEST_COAST_ENGINE_SPEC.md`: timbre and wavefolder, symmetry, LPG modes, slope generator, drone blend and cross-ring modulation. Keep each module isolated with host tests before wiring it into the FM1 audio callback.
 3. **FM1 integration:** map controls and voice lifecycle into SLOOP's existing audio, parameter, MIDI and UI architecture. Keep changes small and testable.
 4. **Sequencer and presets:** implement the five-step performance model and portable preset representation.
 5. **Hardware validation:** compile with the correct JieLi toolchain/SDK, test on hardware, measure CPU/RAM and document recovery.
