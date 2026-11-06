@@ -32,6 +32,10 @@ It is a much closer fit to the EASEL-1 voice than importing a large desktop synt
 
 Do not replace the analogue engine wholesale. First prove the EASEL voice as an isolated engine or an isolated render path, then connect it through the existing registration and voice lifecycle.
 
+## Hilda-informed West Coast direction
+
+See `docs/WEST_COAST_ENGINE_SPEC.md` for the full signal-path and acceptance specification. The Hilda reference strengthens the design around pre-folder timbre shaping, fold symmetry, independently routable audio-rate modulation, a triggered/cycling slope generator, explicit LPG/VCA/filter modes and a controllable drone blend. These are design targets, not claims about existing firmware or the current browser prototype.
+
 ## Proposed EASEL-1 voice
 
 1. **Complex oscillator:** two phase-coherent, band-limited oscillators; independent pitch/range; FM and cross-modulation; wavefolding; sub/auxiliary source; optional noise transient.
