@@ -60,6 +60,18 @@ Keep these after the core oscillator/wavefolder as optional colours:
 
 Do not claim circuit accuracy. Each mode needs its own response tests and listening comparisons. Do not let filter options displace the LPG from the default signal path.
 
+## Reverb / spatial character
+
+Reverb is a core performance effect, not an afterthought. There is no single canonical reverb circuit that defines every Buchla instrument, so EASEL-1 should target a Buchla-inspired spatial character rather than claim to clone a particular unit.
+
+- Diffuse, dense tail with a slightly unusual/metallic early-reflection character; avoid an obvious spring or small-room sound.
+- Long, controllable decay with darkening/damping, pre-delay and continuously variable wet/dry mix.
+- Preserve transient definition: the dry strike/pluck remains clear while the reverberant tail blooms behind it.
+- Provide a restrained default setting for woody plucks and more extreme long-tail settings for drones, glassy tones and experimental textures.
+- Keep the effect stereo where the FM1 output path permits; use a mono-compatible implementation if hardware resources or output routing require it.
+- Browser prototype may use a generated convolution impulse as a listening approximation. FM1 firmware must use an embedded-friendly algorithmic diffusion/delay network or a measured/approved impulse implementation, subject to CPU, RAM and licensing review.
+- Reverb must be independently bypassable and must not alter the core LPG envelope or dry signal level unexpectedly.
+
 ## Drum-screen rule
 
 Every percussion voice remains a complete independent EASEL-1 voice. Each drum stores its own oscillator, timbre, fold, symmetry, FM, cross-ring, sub, strike, modulation, slope, filter, LPG/VCA and drone settings, plus its drum-specific pitch sweep, body/noise, decay, probability and level. No global drum tone control.
