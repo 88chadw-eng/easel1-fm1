@@ -8,7 +8,7 @@ The SLOOP source tree is the firmware baseline. Before adding the EASEL-1 voice,
 
 ## Workspace check (7 November 2026)
 
-The supplied SLOOP source archive is available and extracted for inspection. Python 3, a host Clang compiler and Node.js are present.
+The supplied SLOOP source archive is available and extracted for inspection (SHA-256: `5140d19f86b0f5461824447b5174c5217e9bd94577404d63d13d5cf3b39ddbde`). Python 3, a host Clang compiler and Node.js are present. Pillow is also available.
 
 The following FM-1 build dependencies were **not found** in this workspace:
 
@@ -17,7 +17,7 @@ The following FM-1 build dependencies were **not found** in this workspace:
 - Required SDK payload files: `cpu/wl82/tools/uboot.boot`, `cfg_tool.bin` and `cfg/eq_cfg_hw.bin`
 - Docker and Emscripten are also absent, so neither the documented macOS container route nor the WebAssembly preview route is available here.
 
-Consequently, `./build.sh`, the firmware package, linker map and SDK-dependent host test suite have **not** been run. The host Clang found on PATH is not a substitute for JieLi's target compiler.
+The baseline build entry point was invoked as `sh build.sh`; it stopped at its explicit prerequisite check with `no toolchain in /home/oai/.jieli/toolchain`. This confirms the blocker before compilation begins. Consequently, no firmware compilation, package generation, linker map or SDK-dependent host test suite has been run. The host Clang found on PATH is not a substitute for JieLi's target compiler.
 
 ## Reproducible baseline procedure
 
